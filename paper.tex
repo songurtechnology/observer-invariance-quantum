@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+% Build: python3 make_figure1.py Figure1_trace.pdf && xelatex paper.tex && xelatex paper.tex
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage{xcolor,graphicx,booktabs,array,calc,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\title{Which Observers See Particles?\\ The Vacuum-Inertness Criterion in Quantum Physics}
+\author{Şoreş Songur}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+In Life-like cellular automata, observers whose touches create something from nothing provably never agree on what exists, and observers whose touches are erased by the law in empty space agreed in almost all tested scenes. We carry this vacuum-inertness criterion to quantum fields. An observer is an Unruh-DeWitt detector on a worldline, a touch is switching it on and off, and the trace of a touch is the number of Minkowski quanta it leaves in the field. Because the Reeh-Schlieder theorem forbids any finite touch from leaving no trace, inertness is defined as a vanishing rate of created quanta. To second order in the coupling we prove that the trace equals the detector\textquotesingle s false-positive probability in the vacuum for every worldline and switching, a general form of Unruh and Wald\textquotesingle s result; that no finite touch has zero trace; and that inertial worldlines are inert while stationary worldlines with positive vacuum response are not. Numerically, an accelerated touch leaves a trace growing at the Unruh rate (slope matching the closed form to 12 significant digits) while an inertial touch leaves a fixed trace that smoother switching drives from 2.9 × 10\textsuperscript{−2} to 2.1 × 10\textsuperscript{−6}. Of 16 observers in inertial, linearly accelerated and circular motion, exactly the inertial ones are inert. On real excitations, however, inertness is not enough: on narrow-band wave packets 15 inert observers agree in only 9\% to 18\% of pairs, because inertness rules out false positives but not false negatives, and the shorter touches that restore agreement (83\%) raise the vacuum trace to the level of an accelerated detector. A two-part rule fixes this: observers that use their strongest touch within a shared vacuum budget and span the frequency band of the excitations agree on 93\% to 94\% of pairs at every budget from 10\textsuperscript{−2} to 10\textsuperscript{−10}, against 44\% to 69\% for single-gap observers on the same worldlines. We prove why: because the massless vacuum has no scale, the strongest touch is inversely proportional to the gap, and a bank spread evenly in log-frequency then reads exactly D\textsuperscript{−2} times the rest observer\textquotesingle s value for every packet without zero-frequency content, D being the Doppler factor, while the ratio between single-gap observers has no bound. The criterion carries over, but here it coincides with the standard demand that a detector should not click in the vacuum; on its own it adds a unifying view, not a new prediction; the new result is the covariance of observers who follow the two-part rule. We outline an analogue test with a circularly moving probe.
+
+\hypertarget{1-introduction}{%
+\subsection{1 Introduction}\label{1-introduction}}
+
+An accelerating observer finds particles in a vacuum that inertial observers find empty: the Unruh effect. Particle content therefore depends on the observer, and the question this paper asks is which observers\textquotesingle{} counts can be trusted.
+
+A previous paper (Şoreş Songur, \emph{Which Observers Agree on What Exists?}, 2026; code and data at \href{https://doi.org/10.5281/zenodo.24943161}{doi:10.5281/zenodo.24943161}) answered a version of that question in Life-like cellular automata. There an observer is an invertible code, it finds individuals by touching its own bits and watching what changes, and the answer was a criterion: an observer whose touch can create persistent structure in empty space always finds individuals where the reference observer finds none (proved), while observers whose touches are erased by the law in empty space agree with the reference in almost all tested scenes (observed). Its last section noted the parallel to the Unruh effect and left the quantum case open.
+
+This paper takes the quantum case. It translates touch, trace and inertness into the language of Unruh-DeWitt detectors (Section 3), proves three statements to second order in the coupling (Section 4), tests them numerically on 16 observers of three kinds of motion (Section 5), and outlines an analogue experiment (Section 6). The main result is positive but modest: the criterion carries over and sorts observers correctly, and its counterpart of the earlier Theorem 2 becomes an exact identity, but in this setting it coincides with the standard requirement that a detector should not click in the vacuum, and on real excitations it is not sufficient for agreement: inert observers miss what lies outside their frequency window, and widening the window costs vacuum trace (Sections 5.4 and 7).
+
+\hypertarget{2-related-work}{%
+\subsection{2 Related work}\label{2-related-work}}
+
+Five lines of work already touch the question this paper asks; the criterion has to be placed against them, not presented as if they did not exist.
+
+\textbf{Operational particle concepts.} In curved spacetime there is no unique vacuum, so a particle is defined operationally as what a detector registers; the Unruh-DeWitt model is the standard tool (\href{https://arxiv.org/pdf/2204.00359}{Unruh-DeWitt detectors in cosmological spacetimes}). A detector model is usually judged reasonable when it reveals no particles in the vacuum while at rest over long times (\href{https://ar5iv.arxiv.org/html/0805.0806}{Costa and Piazza, Modeling a particle detector}). This is close to vacuum-inertness and must be cited as its nearest ancestor.
+
+\textbf{Unruh and Wald (1984).} When a uniformly accelerated two-level detector absorbs a Rindler particle, an inertial observer sees it emit a Minkowski particle (\href{https://www.bohrium.com/paper-details/what-happens-when-an-accelerating-observer-detects-a-rindler-particle/811807747661103104-522}{Unruh and Wald, Phys. Rev. D 29, 1047}; revisited in \href{https://arxiv.org/abs/2105.01831}{arXiv:2105.01831}). In the language of the first paper, the accelerated observer\textquotesingle s touch on the inertial vacuum creates something. Any claim that the criterion explains the Unruh effect must therefore show what it adds beyond this result.
+
+\textbf{Reeh-Schlieder and the limits of local detection.} In relativistic quantum field theory no operator localized in a bounded region annihilates the vacuum, so every local detector has dark counts (\href{https://arxiv.org/pdf/quant-ph/0212023}{Peres and Terno, quant-ph/0212023}). A recent bound quantifies the trade-off between vacuum insensitivity and sensitivity to real excitations (\href{https://arxiv.org/html/2509.11599}{arXiv:2509.11599}). Strict vacuum-inertness is therefore impossible for local touches in relativistic QFT; the criterion can only hold approximately, as a statement about how fast and how completely a touch\textquotesingle s trace leaves the observer\textquotesingle s region.
+
+\textbf{Quantum mereology.} Carroll and Singh choose a system/environment split by requiring quasi-classical, robust pointer states (\href{https://philarchive.org/rec/CARQMF}{Phys. Rev. A 103, 022213}); related criteria and no-go results are cited in the first paper. These select a factorization; the present criterion selects an observer\textquotesingle s touches, which is a different object and must be compared explicitly.
+
+\textbf{Local quenches.} The spread of a local excitation from a vacuum is a well-studied problem in lattice and continuum field theory (\href{https://link.springer.com/10.1007/JHEP05(2023)188}{Ageev, Belokon and Pushkarev, JHEP 05 (2023) 188}; \href{https://arxiv.org/abs/2401.04193}{escaping fronts in a confining chain, arXiv:2401.04193}). These results supply the dynamics the criterion needs: whether, and how fast, a touch\textquotesingle s trace leaves a region.
+
+\hypertarget{3-the-criterion-in-quantum-language}{%
+\subsection{3 The criterion in quantum language}\label{3-the-criterion-in-quantum-language}}
+
+In the first paper an observer is a code, a touch flips one of its bits, and a touch is vacuum-inert when the law erases it in empty space within the horizon T. Here every piece gets a quantum counterpart, chosen so that the definition can be computed and so that it respects the Reeh-Schlieder theorem.
+
+\textbf{Field.} A free massless scalar field φ in 3+1 Minkowski space, prepared in the Minkowski vacuum \textbar0$\rangle$. Units ħ = c = 1.
+
+\textbf{Observer.} A pointlike Unruh-DeWitt detector with energy gap Ω \textgreater{} 0, carried along a timelike worldline x(τ) parametrized by proper time τ. Different worldlines are different observers, as different codes were in the first paper.
+
+\textbf{Touch.} Switching the detector on and off. The interaction is
+
+\[H_{int}(\tau) = \lambda\, \chi(\tau)\, \mu(\tau)\, \phi(x(\tau)), \qquad \mu(\tau) = \sigma^{+} e^{i\Omega\tau} + \sigma^{-} e^{-i\Omega\tau}\]
+
+with a switching function χ that rises smoothly over a ramp of length s, stays at 1 for a plateau of length T and falls back over another ramp of length s. The detector starts in its ground state.
+
+\textbf{Trace of a touch.} The expected number of Minkowski quanta left in the field after the detector is switched off,
+
+\[N_{trace}[x, \chi] = \langle \Psi_{out} | \, N_{M} \, | \Psi_{out} \rangle\]
+
+where N\textsubscript{M} counts Minkowski (inertial) particles. This is the quantum version of "what the touch left behind in empty space".
+
+\textbf{Vacuum-inertness.} The Reeh-Schlieder theorem forbids N\textsubscript{trace} = 0 for any switching of finite duration (Section 4). The criterion therefore cannot ask for zero. It asks that the trace does not keep growing while the observer keeps touching:
+
+\[\text{observer } x \text{ is vacuum-inert} \iff \lim_{T \to \infty} \frac{N_{trace}[x, \chi_{T}]}{T} = 0\]
+
+for every fixed smooth ramp. A finite trace that comes only from switching on and off is allowed; a trace that is produced at a steady rate is not. This replaces the horizon T of the first paper with the long-time limit, and the exact zero with a vanishing rate.
+
+\textbf{What is compared.} An observer\textquotesingle s false positives: the probability that its detector clicks when the field is in the inertial vacuum. In the first paper the analogue was the count of individuals found in empty space.
+
+\hypertarget{4-theory}{%
+\subsection{4 Theory}\label{4-theory}}
+
+Three statements hold to second order in the coupling λ for every worldline and every switching. The first is a short generalization of Unruh and Wald\textquotesingle s analysis of uniform acceleration; we state it because it is the exact quantum counterpart of Theorem 2 of the first paper, not because we claim it is new.
+
+\hypertarget{proposition-1-the-trace-equals-the-false-positives}{%
+\subsubsection{Proposition 1 (the trace equals the false positives)}\label{proposition-1-the-trace-equals-the-false-positives}}
+
+For a detector that starts in its ground state with the field in the Minkowski vacuum,
+
+\[N_{trace}[x, \chi] = P_{exc}[x, \chi] + O(\lambda^{4}), \qquad P_{exc} = \lambda^{2} \int d\tau \, d\tau' \, \chi(\tau)\chi(\tau') \, e^{-i\Omega(\tau - \tau')} \, W(x(\tau), x(\tau'))\]
+
+where W is the vacuum Wightman function.
+
+\emph{Proof.} To first order the out-state is \textbar g,0$\rangle$ − iλ ∫dτ χ(τ) μ(τ) φ(x(τ)) \textbar g,0$\rangle$. On the ground state μ(τ) acts as e\textsuperscript{iΩτ}σ\textsuperscript{+}, and φ(x)\textbar0$\rangle$ is a one-particle state. So the first-order term is \textbar e$\rangle$$\otimes$\textbar ψ₁$\rangle$ with \textbar ψ₁$\rangle$ a one-particle state, and its squared norm is P\textsubscript{exc}. The second-order terms leave the detector in \textbar g$\rangle$ with zero or two quanta; their cross terms with the zeroth-order state have no N\textsubscript{M} expectation, because N\textsubscript{M} annihilates the vacuum and does not connect zero to two quanta. Hence the expected number of quanta is the squared norm of \textbar ψ₁$\rangle$, which is P\textsubscript{exc}, up to O(λ\textsuperscript{4}). $\blacksquare$
+
+Every click in the vacuum is paid for by a quantum emitted into the field, and every quantum the touch leaves behind comes with a click. For uniform acceleration this is Unruh and Wald\textquotesingle s statement that absorbing a Rindler particle is emitting a Minkowski particle.
+
+\hypertarget{proposition-2-no-touch-is-exactly-inert}{%
+\subsubsection{Proposition 2 (no touch is exactly inert)}\label{proposition-2-no-touch-is-exactly-inert}}
+
+For the inertial detector at rest and any switching χ of compact support that is not identically zero, N\textsubscript{trace} \textgreater{} 0.
+
+\emph{Proof.} For the inertial worldline P\textsubscript{exc} = λ\textsuperscript{2} ∫\textsubscript{0}\textsuperscript{∞} (dω/2π) (ω/2π) \textbar χ̂(Ω+ω)\textbar\textsuperscript{2}. A nonzero function of compact support has an entire Fourier transform, which cannot vanish on the half-line ν \textgreater{} Ω. So the integral is positive, and by Proposition 1 so is N\textsubscript{trace}. $\blacksquare$
+
+This is the detector-model form of the Reeh-Schlieder corollary that local operations cannot leave the vacuum untouched. It is why the criterion of Section 3 is stated as a vanishing rate, not a vanishing trace.
+
+\hypertarget{proposition-3-which-observers-are-inert}{%
+\subsubsection{Proposition 3 (which observers are inert)}\label{proposition-3-which-observers-are-inert}}
+
+(a) Every inertial worldline, at any constant velocity, is vacuum-inert. (b) A stationary worldline whose vacuum transition rate F(Ω) is positive is not; uniform acceleration a gives F(Ω) = Ω / (2π (e\textsuperscript{2πΩ/a} − 1)) \textgreater{} 0.
+
+\emph{Proof.} (a) For a constant velocity the pulled-back interval is Δτ\textsuperscript{2}, so W is the rest-frame function. The plateau switching can be written χ\textsubscript{T}(τ) = U(τ) − U(τ − T − s), where U is the smooth step made of one ramp. Then χ̂\_T(ν) = (1 − e\textsuperscript{−iν(T+s)}) Û(ν) and \textbar χ̂\_T(ν)\textbar{} ≤ 2 \textbar FT(U′)(ν)\textbar{} / ν, a bound that does not depend on T and, since U′ is a continuous bump, decays fast enough to be integrable against ω. So N\textsubscript{trace} stays bounded and N\textsubscript{trace} / T → 0. (b) For a stationary worldline N\textsubscript{trace} / T → λ\textsuperscript{2} F(Ω) as T → ∞. $\blacksquare$
+
+\hypertarget{the-counterpart-of-theorem-2}{%
+\subsubsection{The counterpart of Theorem 2}\label{the-counterpart-of-theorem-2}}
+
+Putting the three together: an observer whose touch keeps creating quanta in the inertial vacuum is exactly an observer that keeps finding particles where inertial observers find none, and the two rates are equal. In the first paper, non-inertness implied vacuum-born individuals; here, at leading order, the two are the same quantity. The price is that the quantum criterion coincides with the standard operational test that a good detector should not click in the vacuum. What the first paper adds is that this test is one case of a criterion that also works where there is no particle concept at all.
+
+\hypertarget{5-tests}{%
+\subsection{5 Tests}\label{5-tests}}
+
+The numbers confirm Propositions 1 to 3 to the precision of the integrals and sort 16 observers of three kinds of motion exactly as the criterion predicts. All values are for gap Ω = 1 and coupling λ = 1 (results scale as λ\textsuperscript{2}), computed to second order in λ.
+
+\textbf{Method.} Finite touches use P = ∫(dω/2π) G̃(ω) \textbar χ̂(Ω+ω)\textbar\textsuperscript{2} with the exact response spectra G̃ of the inertial and uniformly accelerated worldlines. Stationary rates for other worldlines use the subtraction formula F(Ω) = −(1/2π\textsuperscript{2}) ∫\textsubscript{0}\textsuperscript{∞} cos(ΩΔ) {[}1/σ\textsuperscript{2}(Δ) − 1/Δ\textsuperscript{2}{]} dΔ, where σ\textsuperscript{2} is the squared interval along the worldline. On 12 pairs (a, Ω) of uniform acceleration this formula reproduces the closed form with a worst relative error of 3.4 × 10\textsuperscript{−4} (that worst case is a rate of 4 × 10\textsuperscript{−12}); the other 11 agree to better than 10\textsuperscript{−9}.
+
+\hypertarget{51-a-trace-that-stays-versus-a-trace-that-grows}{%
+\subsubsection{5.1 A trace that stays versus a trace that grows}\label{51-a-trace-that-stays-versus-a-trace-that-grows}}
+
+\begin{figure}[h]\centering\includegraphics[width=0.75\linewidth]{Figure1_trace.pdf}
+\caption{Trace left by a touch versus plateau length $T$ (experiments.py, E1): inertial and uniformly accelerated ($a=1$) detectors, gap $\Omega=1$, ramp $s=5$, seven durations each.}\end{figure}
+
+The touch of the inertial observer leaves a fixed trace of about 4.4 × 10\textsuperscript{−4} quanta, set by the ramps, however long it lasts. The accelerated observer (a = 1) leaves a trace that grows linearly; its slope between T = 60 and 100 is 2.9776880788842 × 10\textsuperscript{−4} per unit time, against the Unruh rate 2.9776880788838 × 10\textsuperscript{−4}. By Proposition 1 each of these numbers is also the observer\textquotesingle s false-positive probability.
+
+\hypertarget{52-the-reeh-schlieder-floor}{%
+\subsubsection{5.2 The Reeh-Schlieder floor}\label{52-the-reeh-schlieder-floor}}
+
+The inertial trace never reaches zero but falls quickly as switching gets smoother (plateau T = 20):
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.490\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.490\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Ramp length s & Trace left by the inertial touch \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+1 & 2.9 × 10\textsuperscript{−2} \\
+2 & 1.0 × 10\textsuperscript{−2} \\
+4 & 1.3 × 10\textsuperscript{−3} \\
+8 & 2.9 × 10\textsuperscript{−5} \\
+16 & 2.1 × 10\textsuperscript{−6} \\
+\end{tabular}\end{center}
+
+A sharp touch is inert by the rate definition yet leaves a large trace: with s = 1 the inertial observer\textquotesingle s false-positive probability (2.9 × 10\textsuperscript{−2}) exceeds the accelerated observer\textquotesingle s whole trace after a smooth touch of length 10 (7.5 × 10\textsuperscript{−3}). The criterion therefore depends on the touch, not only on the worldline, as it depended on the code in the first paper.
+
+\hypertarget{53-sixteen-observers-three-kinds-of-motion}{%
+\subsubsection{5.3 Sixteen observers, three kinds of motion}\label{53-sixteen-observers-three-kinds-of-motion}}
+
+Long-time trace rates (equal to false-positive rates, Proposition 1):
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Observer & Trace rate & Inert? \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+Inertial, speeds 0, 0.5, 0.9, 0.99 & below 10\textsuperscript{−16} (zero to quadrature precision) & yes \\
+Uniform acceleration a = 0.5 & 5.55 × 10\textsuperscript{−7} & no \\
+Uniform acceleration a = 1 & 2.98 × 10\textsuperscript{−4} & no \\
+Uniform acceleration a = 2 & 7.19 × 10\textsuperscript{−3} & no \\
+Circular, speed 0.3, a = 0.5 / 1 / 2 & 2.65 × 10\textsuperscript{−4} / 2.69 × 10\textsuperscript{−3} / 9.65 × 10\textsuperscript{−3} & no \\
+Circular, speed 0.6, a = 0.5 / 1 / 2 & 3.97 × 10\textsuperscript{−5} / 1.24 × 10\textsuperscript{−3} / 1.03 × 10\textsuperscript{−2} & no \\
+Circular, speed 0.9, a = 0.5 / 1 / 2 & 1.45 × 10\textsuperscript{−5} / 8.00 × 10\textsuperscript{−4} / 8.40 × 10\textsuperscript{−3} & no \\
+\end{tabular}\end{center}
+
+Here a is the proper acceleration; for circular motion the radius is γ\textsuperscript{2}v\textsuperscript{2}/a. The circular rates were computed a second, independent way, by shifting the integration contour into the complex plane with no subtraction and no tail formula; the two methods agree to a relative 2.6 × 10\textsuperscript{−5} or better on all nine.
+
+Every observer with zero trace rate is an inertial one, and all of them find the vacuum empty; every observer with a positive rate is non-inertial and finds particles in it. The criterion sorts the observers without being told which ones accelerate. Circular motion at the same proper acceleration can leave a much larger trace than linear motion: at speed 0.3 and a = 0.5 the rate is about 480 times the linear one; the detector there rotates at about 1.5 radians per unit time, faster than its gap frequency of 1.
+
+\hypertarget{54-do-inert-observers-agree-when-something-is-there}{%
+\subsubsection{5.4 Do inert observers agree when something is there?}\label{54-do-inert-observers-agree-when-something-is-there}}
+
+No, not by inertness alone. Inert observers never invent particles in the vacuum, but on a real excitation they disagree widely, because each one only registers the part of the excitation that falls in its own frequency window. Agreement improves only with shorter touches, and shorter touches raise the vacuum floor.
+
+\textbf{Set-up.} The field is in a coherent state whose classical profile is a right-moving packet A·g(t−x)·cos(ω₀(t−x)) with a Gaussian envelope g of width W; such a profile solves the 3+1 wave equation exactly. To second order the click probability is the vacuum part plus a signal λ\textsuperscript{2}\textbar∫χ(τ) e\textsuperscript{iΩτ} φ\textsubscript{cl}(x(τ)) dτ\textbar\textsuperscript{2}. The observers are 15 inert ones: inertial detectors with velocities −0.6, −0.3, 0, 0.3, 0.6 along the packet\textquotesingle s direction and gaps 0.5, 1, 2, each touching with a Gaussian switching of width s centred on the packet\textquotesingle s passage. Two observers agree on a packet when their signals are within a factor 10 of each other; this test does not depend on the packet\textquotesingle s amplitude. Signals below 10\textsuperscript{−28} are below the quadrature\textquotesingle s roundoff and are counted as one common zero, so two observers that both register nothing agree.
+
+\textbf{Agreement on eight packets} (touch width s = 5, 105 observer pairs per packet):
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.196\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.196\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.196\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.196\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.196\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Packet frequency ω₀ & Envelope width W & Pairs that agree & Largest / smallest signal & Observers registering nothing \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+0.5 & 10 (narrow band) & 18\% & 3 × 10\textsuperscript{29} & 1 \\
+0.5 & 1 (broad band) & 68\% & 6 × 10\textsuperscript{4} & 0 \\
+1 & 10 & 16\% & 1 × 10\textsuperscript{23} & 0 \\
+1 & 1 & 76\% & 3 × 10\textsuperscript{3} & 0 \\
+2 & 10 & 9\% & 4 × 10\textsuperscript{29} & 3 \\
+2 & 1 & 69\% & 2 × 10\textsuperscript{2} & 0 \\
+4 & 10 & 52\% & 4 × 10\textsuperscript{29} & 11 \\
+4 & 1 & 21\% & 1 × 10\textsuperscript{7} & 0 \\
+\end{tabular}\end{center}
+
+For narrow-band packets most inert observers disagree by many orders of magnitude: the packet\textquotesingle s Doppler-shifted frequency ω₀√((1−v)/(1+v)) falls inside one observer\textquotesingle s window and far outside another\textquotesingle s. The 52\% for ω₀ = 4, W = 10 is mostly agreement on nothing: 11 of the 15 inert observers register no signal at all from a packet that is there. In the language of the first paper, inertness rules out false positives but not false negatives.
+
+\textbf{The trade-off.} Shorter touches widen every observer\textquotesingle s window, so agreement rises, but by Proposition 2 they also raise the trace each touch leaves in the vacuum:
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.245\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.245\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.245\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.245\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Touch width s & Mean agreement over the 8 packets & Worst packet & Mean vacuum trace of the 15 observers \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+0.5 & 83\% & 35\% & 2.8 × 10\textsuperscript{−2} \\
+1 & 65\% & 11\% & 1.2 × 10\textsuperscript{−2} \\
+2 & 46\% & 11\% & 2.4 × 10\textsuperscript{−3} \\
+5 & 41\% & 9\% & 3.4 × 10\textsuperscript{−6} \\
+10 & 43\% & 9\% & 7.0 × 10\textsuperscript{−15} \\
+20 & 47\% & 10\% & 4.8 × 10\textsuperscript{−48} \\
+\end{tabular}\end{center}
+
+At s = 0.5 the inert observers\textquotesingle{} own vacuum trace (2.8 × 10\textsuperscript{−2}) is larger than the vacuum clicks of a uniformly accelerated detector (a = 1, Ω = 1) with the smooth touch s = 5 (3.4 × 10\textsuperscript{−3}). The best agreement is bought at a level of false positives at which inert and non-inert observers can no longer be told apart. Above s = 5 the agreement rises slightly again only because more observers register nothing together.
+
+Every one of the 100 signals above 10\textsuperscript{−20} in the first table was recomputed from the closed form of the Gaussian integral; the worst relative difference is 2.7 × 10\textsuperscript{−7}.
+
+\hypertarget{55-a-two-part-rule-stay-inert-touch-as-hard-as-allowed-span-the-band}{%
+\subsubsection{5.5 A two-part rule: stay inert, touch as hard as allowed, span the band}\label{55-a-two-part-rule-stay-inert-touch-as-hard-as-allowed-span-the-band}}
+
+Agreement returns when two conditions are added to inertness. Each observer touches as hard as its vacuum budget allows, and its touches together span the band in which the excitations lie. With both, five observers on different worldlines agree on 93\% to 94\% of pairs at every budget tested, and no packet falls below 90\%.
+
+\textbf{Budget.} Every observer gets the same allowance ε for the trace it may leave in the vacuum. The \emph{strongest inert touch} of a detector with gap Ω is the shortest Gaussian width s*(Ω, ε) whose vacuum trace stays within ε. This is the quantum form of the first paper\textquotesingle s conjecture that the best observer touches as hard as it can without creating anything.
+
+\textbf{Step 1: strongest touch, one gap per observer.} The 15 observers of Section 5.4 either all use one common width (the shortest one all 15 can afford) or each uses its own strongest inert touch:
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Vacuum budget ε & Common touch: mean agreement (worst packet) & Strongest inert touch: mean agreement (worst packet) \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+10\textsuperscript{−2} & 49\% (9\%) & 66\% (17\%) \\
+10\textsuperscript{−3} & 43\% (11\%) & 59\% (13\%) \\
+10\textsuperscript{−4} & 40\% (9\%) & 53\% (20\%) \\
+10\textsuperscript{−6} & 42\% (9\%) & 48\% (16\%) \\
+10\textsuperscript{−10} & 42\% (10\%) & 42\% (16\%) \\
+\end{tabular}\end{center}
+
+The strongest inert touch helps at every budget, but the gain shrinks as the budget tightens: a stricter budget forces longer touches and narrower windows, and a single-gap detector still misses packets whose Doppler-shifted frequency lies outside its window.
+
+\textbf{Step 2: span the band.} A composite observer carries a bank of 13 detectors on one worldline, with gaps spaced evenly on a log scale from 0.25 to 8; the budget ε is shared, ε/13 per channel, and each channel uses its strongest inert touch. The observer\textquotesingle s reading is the sum of its channels. Five such observers (velocities −0.6 to 0.6) are compared with five single-gap observers (gap 1, strongest inert touch for the full budget) on the same worldlines:
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.327\linewidth-2\tabcolsep}@{}}
+\toprule\noalign{}
+Vacuum budget ε & Single gap: mean agreement (worst packet) & Bank of 13: mean agreement (worst packet) \\
+\midrule\noalign{}
+\bottomrule\noalign{}
+10\textsuperscript{−2} & 69\% (10\%) & 94\% (90\%) \\
+10\textsuperscript{−4} & 55\% (0\%) & 94\% (90\%) \\
+10\textsuperscript{−6} & 51\% (0\%) & 93\% (90\%) \\
+10\textsuperscript{−10} & 44\% (0\%) & 93\% (90\%) \\
+\end{tabular}\end{center}
+
+The bank\textquotesingle s agreement does not degrade as the budget tightens, while the single gap\textquotesingle s does. Two cautions. The bank\textquotesingle s range 0.25 to 8 was chosen to cover the Doppler-shifted frequencies of the test packets, which run from 0.25 to 8; a bank that misses part of the band would miss those packets. And agreement means signals within a factor 10, and every pair that fails is the same one, the two extreme velocities −0.6 and 0.6, whose readings differ by at most a factor 21; no bank observer ever registers nothing.
+
+All agreement values in the second table were recomputed with the closed-form Gaussian integral and came out identical.
+
+\hypertarget{56-why-the-rule-works-a-covariance-theorem}{%
+\subsubsection{5.6 Why the rule works: a covariance theorem}\label{56-why-the-rule-works-a-covariance-theorem}}
+
+For excitations with no zero-frequency content the two-part rule is a theorem: a bank spread evenly in log-frequency reads exactly D\textsuperscript{−2} times the rest observer\textquotesingle s value, for every budget and every packet shape. A single-gap observer obeys no such law. The proof uses only one fact about the vacuum: a massless field has no length scale.
+
+\textbf{Set-up.} The excitation is a right-moving coherent state with profile f(t − x). An observer moves with velocity v along x, so t − x = Dτ on its worldline, with Doppler factor D = √((1 − v)/(1 + v)). A detector with gap Ω and switching χ(τ/s) picks up, to first order in the coupling λ, the signal amplitude
+
+\[a_v(\Omega, s) = \lambda \int \chi(\tau/s)\, e^{i\Omega\tau} f(D\tau)\, d\tau .\]
+
+A bank has gaps spread evenly in ln Ω, each touched as hard as its share of the budget ε allows. Its reading is R\textsubscript{v} = ∫ \textbar a\textsubscript{v}(Ω, s*(Ω))\textbar\textsuperscript{2} d ln Ω.
+
+\textbf{Lemma 1 (scale).} The vacuum trace of a touch depends on Ω and s only through sΩ, because the massless vacuum has no scale. So the strongest inert touch is s*(Ω, ε) = c\textsubscript{ε} / Ω, with one constant c\textsubscript{ε} per budget. Numerically, s*Ω varies by 3.6 × 10\textsuperscript{−7} to 3.7 × 10\textsuperscript{−4} across gaps, the size of the root-finder tolerance.
+
+\textbf{Lemma 2 (motion enters through Ω/D).} Put σ = Ωτ in the amplitude at s = c\textsubscript{ε}/Ω. Then
+
+\[a_v(\Omega) = \frac{\lambda}{\Omega}\, A\!\left(\frac{\Omega}{D}\right), \qquad A(\mu) = \int \chi(\sigma/c_\varepsilon)\, e^{i\sigma} f(\sigma/\mu)\, d\sigma .\]
+
+The observer\textquotesingle s motion appears only in the ratio Ω/D: a moving detector at gap Ω reads what a resting detector reads at gap Ω/D, scaled by 1/Ω.
+
+\textbf{Theorem (covariance of the bank).} Let ∫ f(u) du = 0 and ∫ \textbar u f(u)\textbar{} du \textless{} ∞. Then R\textsubscript{0} is finite and, for every velocity v, every budget ε and every such packet,
+
+\[R_v = D^{-2}\, R_0 .\]
+
+\emph{Proof.} By Lemma 2, R\textsubscript{v} = λ\textsuperscript{2} ∫ \textbar A(Ω/D)\textbar\textsuperscript{2} Ω\textsuperscript{−2} d ln Ω. Substitute μ = Ω/D; then d ln Ω = d ln μ and Ω\textsuperscript{−2} = D\textsuperscript{−2} μ\textsuperscript{−2}, so R\textsubscript{v} = D\textsuperscript{−2} λ\textsuperscript{2} ∫ \textbar A(μ)\textbar\textsuperscript{2} μ\textsuperscript{−2} d ln μ = D\textsuperscript{−2} R\textsubscript{0}. The integral converges at both ends. For large μ the integrand falls like μ\textsuperscript{−2}. For small μ the window c\textsubscript{ε}/μ grows, so A(μ)/μ tends to the Fourier transform f̂(μ); this vanishes at μ = 0 by the first hypothesis and is O(μ) by the second, so the integrand is O(μ\textsuperscript{2}). $\blacksquare$
+
+\textbf{What it predicts.} Two bank observers differ by exactly (D\textsubscript{v}/D\textsubscript{w})\textsuperscript{2} = (1 − v)(1 + w)/((1 + v)(1 − w)), whatever the packet and its amplitude. For the five velocities of Section 5.5 the largest ratio is 16, for v = −0.6 against +0.6; every other pair differs by at most 7.4. Under the factor-10 agreement rule, exactly 9 of 10 pairs must agree. A dense bank (gaps 10\textsuperscript{−6} to 10\textsuperscript{3}) on zero-mean versions of the eight packets gives exactly this: 90\% agreement and a largest ratio of 16.000 at budgets 10\textsuperscript{−2}, 10\textsuperscript{−6} and 10\textsuperscript{−10}. The one disagreement is the Doppler factor itself, which observers who know their relative velocity can remove.
+
+\textbf{Why one gap is not enough.} A single channel reads \textbar A(Ω/D)\textbar\textsuperscript{2}/Ω\textsuperscript{2}. As the budget tightens, c\textsubscript{ε} grows and A narrows to a peak of width about 1/c\textsubscript{ε} at the packet\textquotesingle s frequency. Observers whose Doppler-shifted gap misses that peak read almost nothing, so the worst ratio between two single-gap observers grows without bound: 8.7 × 10\textsuperscript{15} at ε = 10\textsuperscript{−2} and 1.9 × 10\textsuperscript{286} at ε = 10\textsuperscript{−20}.
+
+\textbf{Checks.} The closed form of the amplitude agrees with direct quadrature to 1.5 × 10\textsuperscript{−15}. On zero-mean packets the bank\textquotesingle s deviation from R\textsubscript{v} = D\textsuperscript{−2}R\textsubscript{0} is 7.5 × 10\textsuperscript{−6} with lower edge 10\textsuperscript{−3} and 8.7 × 10\textsuperscript{−10} with lower edge 10\textsuperscript{−6} or 10\textsuperscript{−9}.
+
+\textbf{Where the hypothesis matters.} The packets of Sections 5.4 and 5.5, a Gaussian times a cosine, have ∫ f du ≠ 0. Then every channel far below the packet\textquotesingle s frequency reads about \textbar f̂(0)\textbar\textsuperscript{2}/D\textsuperscript{2}, R\textsubscript{0} diverges logarithmically, and a finite bank\textquotesingle s lower edge cuts the integral at a different μ for each observer. The deviation from the D\textsuperscript{−2} law then shrinks only slowly with the bank\textquotesingle s range: 0.105, 0.051 and 0.034 for lower edges 10\textsuperscript{−3}, 10\textsuperscript{−6} and 10\textsuperscript{−9}. The 13-gap bank of Section 5.5 covered only 0.25 to 8, so it followed the law only roughly; this is why its agreement was sometimes above 90\% and why a ratio of 21 appeared. Physically, a field excitation with zero-frequency content carries a net displacement of the field, which no frequency band covers.
+
+\textbf{Scope.} The theorem is first order in the coupling, covers packets moving along the line of motion, and assumes a continuous bank. It does not use the shape of χ or of the packet beyond the two integrability conditions.
+
+\hypertarget{6-toward-a-laboratory-test}{%
+\subsection{6 Toward a laboratory test}\label{6-toward-a-laboratory-test}}
+
+Proposition 1 makes a prediction that analogue experiments could check: whatever a moving probe registers in the medium\textquotesingle s ground state should be matched, one for one, by excitations the probe leaves behind in the medium. We know of no experiment that has measured both sides together.
+
+Two platforms come closest. Bunney and co-workers propose a laser beam moving in a circle over a thin film of superfluid helium-4, read out by homodyne detection, as a local detector of third-sound surface waves, and estimate that the acceleration signal is within experimental reach (\href{https://arxiv.org/abs/2302.12023}{Third sound detectors in accelerated motion, New J. Phys. 26, 065001 (2024)}). Hu and co-workers observed thermal matter-wave emission consistent with Unruh\textquotesingle s prediction in a parametrically modulated Bose-Einstein condensate of caesium atoms (\href{https://www.nature.com/articles/s41567-019-0537-1}{Quantum simulation of Unruh radiation, Nature Physics (2019)}).
+
+A test of the criterion would add one measurement to a circular-probe setup: count the excitations left in the film or condensate along the probe\textquotesingle s path, and compare their number with the probe\textquotesingle s own response. The criterion predicts that the two agree for every trajectory, and that both vanish (up to the switching floor of Section 5.2) only for unaccelerated probes. Two cautions apply. The helium film starts in a thermal state, not a vacuum, which adds stimulated terms to Proposition 1 that would have to be modelled. And an analogue field has a sound speed and a cutoff, so Lorentz invariance, which Proposition 3(a) uses, holds only at long wavelengths.
+
+\hypertarget{7-discussion-limitations-and-open-problems}{%
+\subsection{7 Discussion, limitations and open problems}\label{7-discussion-limitations-and-open-problems}}
+
+The criterion carries over to quantum fields, but in the setting tested here it adds less than one might hope: at leading order it coincides with the standard requirement that a good detector should not click in the vacuum.
+
+\textbf{What carries over.} Vacuum-inertness can be defined for quantum observers in a way that respects Reeh-Schlieder: a vanishing rate of created quanta instead of an exact zero. It sorts observers correctly, inertial from accelerated and circular, without being told how they move. And the first paper\textquotesingle s Theorem 2 has an exact counterpart: an observer\textquotesingle s trace in the vacuum equals its false-positive rate (Proposition 1).
+
+\textbf{What does not carry over.} In cellular automata the criterion was not obvious: codes that made the world look simple could still fail, and inertness predicted agreement where counting flipped cells did not. In the Unruh-DeWitt model the criterion and the false-positive test are the same number, so the criterion predicts nothing the standard test does not. The first paper\textquotesingle s sufficiency claim, that inert observers agree on non-empty scenes, fails here as stated (Section 5.4): on narrow-band packets 15 inert observers agreed on only 9\% to 18\% of pairs. Inertness rules out false positives, not false negatives. Agreement needs, in addition, that each observer\textquotesingle s touch can resolve the excitation, and the resolution is paid for in vacuum trace. This is the quantum form of the tension the first paper met in the Morley rule, where touches too weak to connect an object split it, and it matches the bound of arXiv:2509.11599 between vacuum insensitivity and sensitivity. Section 5.5 shows that the first paper\textquotesingle s strength conjecture, extended by a requirement to span the band, restores agreement in every tested case, and Section 5.6 proves it: such observers agree exactly up to the Doppler factor. The conjecture thus survives the move to quantum fields as a theorem, and it is the one part of this paper that goes beyond the standard false-positive test.
+
+\textbf{Limitations.}
+
+\begin{itemize}
+\item
+  Second order in the coupling only; at higher orders the trace and the false positives can differ.
+\item
+  A free massless scalar field and a pointlike two-level detector; no interactions, no back-reaction, no finite detector size.
+\item
+  Stationary trajectories for the rates; the finite-duration results cover only inertial and uniformly accelerated motion.
+\item
+  Flat spacetime; curved spacetimes, where the vacuum itself is ambiguous, are where the criterion would matter most and are not treated.
+\end{itemize}
+
+\textbf{Open problems.}
+
+\begin{enumerate}
+\item
+  Extend the covariance theorem of Section 5.6 beyond its scope: packets moving in other directions in 3+1 dimensions and a bound on the error of a finite bank of gaps.
+\item
+  Go beyond second order, where creation and detection could separate.
+\item
+  Curved spacetime: does vacuum-inertness pick out a vacuum where symmetry does not?
+\item
+  The strength principle: \href{https://arxiv.org/html/2509.11599}{arXiv:2509.11599} bounds how sensitive a detector can be for a given vacuum insensitivity. Whether the best observer is the most sensitive one that stays inert, as the first paper conjectured for automata, is open.
+\end{enumerate}
+
+\hypertarget{8-code-data-and-references}{%
+\subsection{8 Code, data and references}\label{8-code-data-and-references}}
+
+\textbf{Code and data.} Python files reproduce every number: \texttt{udw.py} (response spectra, switching, the subtraction formula) and \texttt{experiments.py} (experiments E0 to E3, written to \texttt{results.json}). Two independent checks are included: \texttt{check\_contour.py} recomputes the nine circular rates by a shifted contour (agreement 2.6 × 10\textsuperscript{−5} or better), and \texttt{check\_floor.py} recomputes all twelve inertial traces with an analytic Fourier transform of the switching (agreement 3 × 10\textsuperscript{−5} or better). The sufficiency test of Section 5.4 is in \texttt{sufficiency.py} (written to \texttt{sufficiency.json}), and \texttt{check\_sufficiency.py} recomputes its 100 non-zero signals from the closed form (agreement 2.7 × 10\textsuperscript{−7} or better). Section 5.5 is in \texttt{strongest.py} and \texttt{composite.py} (written to \texttt{strongest.json} and \texttt{composite.json}); \texttt{check\_composite.py} recomputes every agreement value of the bank test from the closed form, with no difference. Section 5.6 is in theorem\_check.py, theorem\_check2.py and theorem\_check3.py (written to the matching .json files). All files, with the LaTeX source of this paper and the script for Figure 1, are at \href{https://github.com/songurtechnology/observer-invariance-quantum}{github.com/songurtechnology/observer-invariance-quantum}.
+
+\textbf{Contributions.} Şoreş Songur posed the question of carrying the criterion to quantum fields and set its direction. Literature search, formalization, proofs, code and computations were carried out with the assistance of Claude (Anthropic). The author is responsible for the content.
+
+\textbf{References.}
+
+\begin{enumerate}
+\item
+  Ş. Songur, \emph{Which Observers Agree on What Exists? A Vacuum-Inertness Criterion for Observer-Invariant Individuals in Life-like Cellular Automata} (2026, preprint); code and data \href{https://doi.org/10.5281/zenodo.24943161}{doi:10.5281/zenodo.24943161}.
+\item
+  W. G. Unruh and R. M. Wald, What happens when an accelerating observer detects a Rindler particle, Phys. Rev. D 29, 1047 (1984), \href{https://doi.org/10.1103/PhysRevD.29.1047}{doi:10.1103/PhysRevD.29.1047}.
+\item
+  \href{https://arxiv.org/abs/2105.01831}{What happens once an accelerating observer has detected a Rindler particle?}, arXiv:2105.01831.
+\item
+  F. Costa and F. Piazza, \href{https://ar5iv.arxiv.org/html/0805.0806}{Modeling a particle detector in field theory}, arXiv:0805.0806.
+\item
+  \href{https://arxiv.org/pdf/2204.00359}{Unruh-DeWitt detectors in cosmological spacetimes}, arXiv:2204.00359.
+\item
+  A. Peres and D. R. Terno, \href{https://arxiv.org/pdf/quant-ph/0212023}{Quantum information and relativity theory} (Reeh-Schlieder theorem and corollary), quant-ph/0212023.
+\item
+  \href{https://arxiv.org/html/2509.11599}{An inequality for relativistic local quantum measurements}, arXiv:2509.11599.
+\item
+  S. M. Carroll and A. Singh, \href{https://philarchive.org/rec/CARQMF}{Quantum mereology}, Phys. Rev. A 103, 022213 (2021).
+\item
+  D. S. Ageev, A. I. Belokon and V. V. Pushkarev, \href{https://link.springer.com/10.1007/JHEP05(2023)188}{From locality to irregularity: local quenches in massive scalar field theory}, JHEP 05 (2023) 188.
+\item
+  \href{https://arxiv.org/abs/2401.04193}{Escaping fronts in local quenches of a confining spin chain}, arXiv:2401.04193.
+\item
+  C. R. D. Bunney et al., \href{https://arxiv.org/abs/2302.12023}{Third sound detectors in accelerated motion}, New J. Phys. 26, 065001 (2024).
+\item
+  J. Hu et al., \href{https://www.nature.com/articles/s41567-019-0537-1}{Quantum simulation of Unruh radiation}, Nature Physics (2019).
+\end{enumerate}
+
+\end{document}
