@@ -4,6 +4,8 @@ Code, raw results and LaTeX source for the paper:
 
 > Şoreş Songur, *Which Observers See Particles? The Vacuum-Inertness Criterion in Quantum Physics* (2026, preprint).
 
+Archived on Zenodo: DOI [10.5281/zenodo.24961828](https://doi.org/10.5281/zenodo.24961828).
+
 It continues [observer-invariance](https://github.com/songurtechnology/observer-invariance) (DOI [10.5281/zenodo.24943161](https://doi.org/10.5281/zenodo.24943161)), which introduced the vacuum-inertness criterion in Life-like cellular automata.
 
 Everything is plain Python (NumPy, SciPy, Matplotlib) and deterministic. Every number in the paper can be regenerated from this folder. The JSON files are the outputs of the run that the paper reports.
