@@ -1,0 +1,14 @@
+{
+ "0.01": {
+  "agreement": 0.9,
+  "largest_pair_ratio": 16.00000001479375
+ },
+ "1e-06": {
+  "agreement": 0.9,
+  "largest_pair_ratio": 16.00000000261197
+ },
+ "1e-10": {
+  "agreement": 0.9,
+  "largest_pair_ratio": 16.00000000000334
+ }
+}
