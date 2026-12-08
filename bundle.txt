@@ -908,4 +908,3 @@ def sigma2_inertial_moving(v):
     g = 1.0 / np.sqrt(1 - v ** 2)
     return lambda D: (g * D) ** 2 - (v * g * D) ** 2   # = D^2 exactly
 
-
