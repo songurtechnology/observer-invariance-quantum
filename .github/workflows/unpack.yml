@@ -1,0 +1,40 @@
+name: unpack
+on:
+  push:
+    paths: ['bundle.txt']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle.txt into files
+        run: |
+          python3 - <<'PY'
+          import re
+          data = open('bundle.txt', 'rb').read()
+          pos = 0
+          while pos < len(data):
+              end = data.index(b'\n', pos)
+              m = re.fullmatch(r'=====FILE (\S+) (\d+)=====', data[pos:end].decode())
+              name, n = m.group(1), int(m.group(2))
+              body = data[end + 1:end + 1 + n]
+              assert len(body) == n and data[end + 1 + n:end + 2 + n] == b'\n', name
+              open(name, 'wb').write(body)
+              print('wrote', name, n)
+              pos = end + 2 + n
+          PY
+          rm bundle.txt
+          chmod +x run_all.sh
+      - name: Draw Figure 1
+        run: |
+          pip install numpy matplotlib
+          python3 make_figure1.py Figure1_trace.pdf
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add code, data, Figure 1 and paper source"
+          git push
